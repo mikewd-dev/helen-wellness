@@ -1,59 +1,93 @@
-'use client'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faInstagram, faFacebook, faTiktok, faXTwitter } from '@fortawesome/free-brands-svg-icons'
-import { faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons';
+import { faFacebook, faXTwitter, faInstagram } from '@fortawesome/free-brands-svg-icons';
 
 export function Footer() {
   return (
-    <footer id="contact" className="w-full scroll-mt-20 pt-10 border-t border-border">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mx-auto">
-        <div className="mx-auto max-w-xl">
-          <h2 className="font-heading text-2xl font-semibold tracking-tight">
-            Contact Info
-          </h2>
-          <div className="mt-4 flex items-center gap-2 text-muted-foreground">
-            <FontAwesomeIcon icon={faLocationDot} className="w-4 h-4 text-slate-600" />
-            <span>Address: 123 This way</span>
+    <footer id="contact" className="w-full scroll-mt-20 border-t border-border/60 py-12 pb-16">
+      <div className="container mx-auto px-6 sm:px-8 max-w-6xl">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+          <div className="space-y-4">
+            <h2 className="font-heading text-lg font-semibold tracking-wide md:text-xl text-foreground">
+              Contact Info
+            </h2>
+            <div className="space-y-3 text-slate-600 text-sm md:text-base">
+              <div className="flex items-start gap-3">
+                <FontAwesomeIcon icon={faLocationDot} className="mt-1 h-4 w-4 shrink-0 text-slate-700" />
+                <div>
+                  <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase mb-0.5">Address</p>
+                  <p className="text-foreground font-medium">Pembroke Broadway</p>
+                  <p>Camberley GU15 3XD</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 pt-1">
+                <FontAwesomeIcon icon={faPhone} className="mt-1 h-4 w-4 shrink-0 text-slate-700" />
+                <div>
+                  <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase mb-0.5">Phone</p>
+                  <a href="tel:+447379151728" className="text-foreground hover:underline font-medium">
+                    +44 7379 151728
+                  </a>
+                </div>
+              </div>
+
+            </div>
           </div>
-          <div className="mt-2 flex items-center gap-2 text-muted-foreground">
-            <FontAwesomeIcon icon={faPhone} className="w-4 h-4 text-slate-600" />
-            <span>Telephone: 123 456789</span>
+          <div className="space-y-4">
+            <h2 className="font-heading text-lg font-semibold tracking-wide md:text-xl text-foreground">
+              Opening Hours
+            </h2>
+            <div className="space-y-1 text-slate-600 text-sm md:text-base">
+              <p className="font-medium text-foreground">Monday – Sunday</p>
+              <p className="text-muted-foreground text-xs uppercase tracking-wider">By appointment only</p>
+              <p className="pt-1 text-slate-700">10:00 AM – 5:00 PM</p>
+            </div>
           </div>
+          <div className="space-y-4">
+            <h2 className="font-heading text-lg font-semibold tracking-wide md:text-xl text-foreground">
+              Follow Us
+            </h2>
+            <ul className="space-y-2.5 text-sm md:text-base">
+              <li>
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-slate-600 hover:text-foreground transition-colors"
+                >
+                  <FontAwesomeIcon icon={faFacebook} className="h-5 w-5 shrink-0" />
+                  <span>Facebook</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://x.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-slate-600 hover:text-foreground transition-colors"
+                >
+                  <FontAwesomeIcon icon={faXTwitter} className="h-5 w-5 shrink-0" />
+                  <span>Twitter</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-slate-600 hover:text-foreground transition-colors"
+                >
+                  <FontAwesomeIcon icon={faInstagram} className="h-5 w-5 shrink-0" />
+                  <span>Instagram</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
         </div>
-        <div className="mx-auto max-w-xl">
-          <h2 className="font-heading text-2xl font-semibold tracking-tight">
-            Opening Hours
-          </h2>
-          <p className="mt-4 text-muted-foreground">Monday - Sunday</p>
-          <p className="mt-1 text-muted-foreground">By appointment</p>
-          <p className="mt-1 text-muted-foreground">10:00 AM - 5:00 PM</p>
-        </div>
-        <div className="mx-auto max-w-xl">
-          <h2 className="font-heading text-2xl font-semibold tracking-tight">
-            Social Media
-          </h2>
-          <ul className="mt-4 flex flex-col gap-2 text-muted-foreground">
-            <li>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-foreground transition-colors">
-                <FontAwesomeIcon icon={faFacebook} className="w-5 h-5" />
-                <span>Facebook</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-foreground transition-colors">
-                <FontAwesomeIcon icon={faXTwitter} className="w-5 h-5" />
-                <span>Twitter</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-foreground transition-colors">
-                <FontAwesomeIcon icon={faInstagram} className="w-5 h-5" />
-                <span>Instagram</span>
-              </a>
-            </li>
-          </ul>
+        <div className="mt-12 border-t border-border/40 pt-6 text-center text-xs text-muted-foreground">
+          <p>© {new Date().getFullYear()} Camberley Wellness &amp; Massage. All rights reserved.</p>
         </div>
       </div>
     </footer>
-  )
+  );
 }

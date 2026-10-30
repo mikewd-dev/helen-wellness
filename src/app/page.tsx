@@ -3,6 +3,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Image from "next/image";
 import { featuredTreatments } from "@/data/treatments";
+import { initialTestimonials } from "@/data/testimonial";
 import { formatGbp } from "@/lib/currency";
 import type { Treatment } from "@/types/treatment";
 import { Button } from '@/components/ui/button';
@@ -10,10 +11,16 @@ import { PolicyBanner } from "@/components/policy-banner";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronUp } from "@fortawesome/free-solid-svg-icons";
+import { Testimonial } from "@/types/testimonial";
+import { Testimonials } from "@/components/testimonials";
 
 
 interface TreatmentPreviewProps {
   treatment: Treatment;
+}
+
+interface TestimonialPreviewProps {
+  testimonial: Testimonial
 }
 
 function TreatmentPreview({ treatment }: TreatmentPreviewProps) {
@@ -44,6 +51,39 @@ function TreatmentPreview({ treatment }: TreatmentPreviewProps) {
 
         <p className="mt-auto text-sm leading-6 text-foreground/80">
           {treatment.summary}
+        </p>
+        <Button asChild className="bg-slate-900 text-white hover:bg-slate-800">
+          <Link href="/book">Book Treatment</Link>
+        </Button>
+      </div>
+    </article>
+  );
+}
+
+function TestimonialPreview({ testimonial }: TestimonialPreviewProps) {
+  return (
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      {/* <div className="relative aspect-4/3 w-full bg-accent">
+        <Image
+          src={treatment.imageSrc}
+          alt={treatment.name}
+          fill
+          className="object-cover"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+        />
+      </div> */}
+
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        <h3 className="font-heading text-xl font-semibold tracking-tight">
+          {testimonial.quote}
+        </h3>
+
+        <p className="flex flex-col gap-1 text-sm text-muted-foreground">
+          {testimonial.author}
+        </p>
+
+        <p className="mt-auto text-sm leading-6 text-foreground/80">
+          {testimonial.treatment}
         </p>
         <Button asChild className="bg-slate-900 text-white hover:bg-slate-800">
           <Link href="/book">Book Treatment</Link>
@@ -90,7 +130,22 @@ export default function Home() {
             />
           </div>
         </section>
-
+        <section id="reviews" className="flex flex-col gap-8">
+          <div className="max-w-xl">
+            <h2 className="font-heading text-3xl font-semibold tracking-tight">
+              Reviews
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              All reviews are by our clients
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
+            {initialTestimonials.map((testimonial) => (
+              <TestimonialPreview key={testimonial.id} testimonial={testimonial} />
+            ))}
+          </div>
+          <Button>Add a review</Button>
+        </section>
         <section id="treatments" className="flex flex-col gap-8">
           <div className="max-w-xl">
             <h2 className="font-heading text-3xl font-semibold tracking-tight">
@@ -107,6 +162,7 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <Testimonials />
         <Footer />
 
       </main>
