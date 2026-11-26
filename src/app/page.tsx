@@ -63,15 +63,6 @@ function TreatmentPreview({ treatment }: TreatmentPreviewProps) {
 function TestimonialPreview({ testimonial }: TestimonialPreviewProps) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-      {/* <div className="relative aspect-4/3 w-full bg-accent">
-        <Image
-          src={treatment.imageSrc}
-          alt={treatment.name}
-          fill
-          className="object-cover"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-        />
-      </div> */}
 
       <div className="flex flex-1 flex-col gap-3 p-6">
         <h3 className="font-heading text-xl font-semibold tracking-tight">

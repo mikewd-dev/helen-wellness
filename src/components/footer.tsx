@@ -1,6 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons';
 import { faFacebook, faXTwitter, faInstagram } from '@fortawesome/free-brands-svg-icons';
+import Link from 'next/link';
 
 export function Footer() {
   return (
@@ -29,9 +30,9 @@ export function Footer() {
                   </a>
                 </div>
               </div>
-
             </div>
           </div>
+
           <div className="space-y-4">
             <h2 className="font-heading text-lg font-semibold tracking-wide md:text-xl text-foreground">
               Opening Hours
@@ -42,6 +43,7 @@ export function Footer() {
               <p className="pt-1 text-slate-700">10:00 AM – 5:00 PM</p>
             </div>
           </div>
+
           <div className="space-y-4">
             <h2 className="font-heading text-lg font-semibold tracking-wide md:text-xl text-foreground">
               Follow Us
@@ -82,10 +84,13 @@ export function Footer() {
               </li>
             </ul>
           </div>
-
         </div>
-        <div className="mt-12 border-t border-border/40 pt-6 text-center text-xs text-muted-foreground">
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/40 pt-6 text-xs text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} Camberley Wellness &amp; Massage. All rights reserved.</p>
+          <Link href="/privacy" className="hover:text-foreground hover:underline transition-colors">
+            Privacy Policy
+          </Link>
         </div>
       </div>
     </footer>

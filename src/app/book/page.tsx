@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { Navbar } from '@/components/navbar';
 import { PolicyBanner } from '@/components/policy-banner';
 
+
+export const metadata: Metadata = {
+  title: "Book Your Treatment | Camberley Wellness & Massage",
+  description: "Schedule your appointment with us today.",
+};
 
 export default function BookPage() {
   const bookingUrl = process.env.NEXT_PUBLIC_SQUARE_BOOKING_URL || "";
