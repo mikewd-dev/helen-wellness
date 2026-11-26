@@ -10,7 +10,6 @@ export function Testimonials() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* Card 1 */}
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex text-amber-400 gap-1">
@@ -28,7 +27,6 @@ export function Testimonials() {
             </div>
           </div>
 
-          {/* Card 2 */}
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex text-amber-400 gap-1">
