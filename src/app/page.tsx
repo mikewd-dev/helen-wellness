@@ -135,7 +135,6 @@ export default function Home() {
               <TestimonialPreview key={testimonial.id} testimonial={testimonial} />
             ))}
           </div>
-          <Button>Add a review</Button>
         </section>
         <section id="treatments" className="flex flex-col gap-8">
           <div className="max-w-xl">
